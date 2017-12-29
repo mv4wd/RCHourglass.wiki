@@ -30,7 +30,7 @@ Notice that J4, C6 and R12 have not been used.
 
 ![Checking the components](./images/DecoderBuild/Decoder%201.jpg)
 
-[[https://github.com/mv4wd/RCHourglass/blob/master/Decoder/Schematic/LoopAmplifierRevB6.jpg|alt=The original loop amplifier schematic]]
+[[https://github.com/mv4wd/RCHourglass/blob/master/Schematic/Decoder/LoopAmplifierRevB6.jpg|alt=The original loop amplifier schematic]]
 
 
 
