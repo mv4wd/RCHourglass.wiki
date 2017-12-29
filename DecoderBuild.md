@@ -40,7 +40,7 @@ The last image shows that ground lines are connect in a 'star' way, so that each
 ![Loop amplifier step 2](./images/DecoderBuild/Loop%20amplifier%202.png)
 ![Loop amplifier step 3](./images/DecoderBuild/Loop%20Amplifier%203.png)
 ![Loop amplifier step 4](./images/DecoderBuild/Loop%20Amplifier%204.png)
-![Loop amplifier step 5](./images/DecoderBuild/Loop%20amplifier%205.png)
+![Loop amplifier step 5](./images/DecoderBuild/Loop%20Amplifier%205.png)
 ![Loop amplifier step 6](./images/DecoderBuild/Loop%20Amplifier%206.png)
 ![Loop amplifier step 7](./images/DecoderBuild/Loop%20Amplifier%207.png)
 ![Loop amplifier step 8](./images/DecoderBuild/Loop%20Amplifier%208.png)
