@@ -31,7 +31,7 @@ Notice that J4, C6 and R12 have not been used.
 
 [[https://github.com/mv4wd/RCHourglass/blob/master/Schematic/Decoder/LoopAmplifierRevB6.jpg|alt=The original loop amplifier schematic]]
 
-##Step 2.
+## Step 2.
 
 Mount the components. Beware of the connection of *R5* (see the red modification) and the connection from *C5* to *C8*.
 To make the assebly fit I did join *C7* and *R13*. *R10* on my board is a series of two resistors because I didn't have 300 ohm.
