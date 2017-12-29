@@ -27,12 +27,24 @@ The loop amplifier is the original 'Cano' schematic
 ## Step 1.
 Select the components and lay them on the schematic, to check that nothing is missing. Check markings/values twice before soldering.
 Notice that J4, C6 and R12 have not been used.
-
-![Checking the components](./images/DecoderBuild/Decoder%201.jpg)
+![Checking the components for the loop apmplifier](./images/DecoderBuild/Loop%20amplifier%201.png)
 
 [[https://github.com/mv4wd/RCHourglass/blob/master/Schematic/Decoder/LoopAmplifierRevB6.jpg|alt=The original loop amplifier schematic]]
 
+##Step 2.
 
+Mount the components. Beware of the connection of *R5* (see the red modification) and the connection from *C5* to *C8*.
+To make the assebly fit I did join *C7* and *R13*. *R10* on my board is a series of two resistors because I didn't have 300 ohm.
+The last image shows that ground lines are connect in a 'star' way, so that each component has its own ground path.
+
+![Loop amplifier step 2](./images/DecoderBuild/Loop%20amplifier%202.png)
+![Loop amplifier step 3](./images/DecoderBuild/Loop%20amplifier%203.png)
+![Loop amplifier step 4](./images/DecoderBuild/Loop%20amplifier%204.png)
+![Loop amplifier step 5](./images/DecoderBuild/Loop%20amplifier%205.png)
+![Loop amplifier step 6](./images/DecoderBuild/Loop%20amplifier%206.png)
+![Loop amplifier step 7](./images/DecoderBuild/Loop%20amplifier%207.png)
+![Loop amplifier step 8](./images/DecoderBuild/Loop%20amplifier%208.png)
+![Loop amplifier step 9](./images/DecoderBuild/Loop%20amplifier%209.png)
 
 
 
