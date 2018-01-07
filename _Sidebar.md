@@ -2,6 +2,6 @@
 
 ***
 
-Build instructions/report
-* Decoder
-* Transponder
+Build instructions/reports
+* [[Decoder|DecoderBuild]]
+* [[Transponder|TransponderBuild]]
