@@ -2,7 +2,8 @@
 
 ***
 [[User Instructions|Instructions]]
-[[Protocol|Command reference]]
+***
+[[Protocol|CommandReference]]
 
 Build instructions/reports
 * [[Decoder|DecoderBuild]]
