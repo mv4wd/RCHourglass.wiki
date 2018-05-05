@@ -3,10 +3,10 @@
 Transponder and decoder compatibility chart.
 
 | *Decoder* | *RCHourglass*    | *Cano* | *AMBRc/Dp* | *RC4* | *RC4 Hybrid* | *MRT* | *ATTINY 25* |
-|-----------|:----------------:|:------:|:----------:|:-----:|:------------:|:-----:|
+|-----------|:----------------:|:------:|:----------:|:-----:|:------------:|:-----:|:-----------:|
 |RCHourglass decoder v0.5|*|*|*|*(1)|*(2)|*|*|
 |Cano decoder|*|*|*|||*|?|
-|RC3 decoder|*(3)|*|*|||*|*|
+|RC3 decoder|*(3)|*|*|||*|?|
 |MyLaps RC4 < v4.5|*(3)||*|*|*|*|?|
 |MyLaps RC4 >= v4.5||||*|*|||
  
