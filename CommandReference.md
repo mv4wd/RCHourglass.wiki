@@ -1,15 +1,3 @@
-# Decoder protocol and command references
-
-RCHourglass decoder uses the CANO protocol to notify transponder passings to the lap timing software.
-
-The protocol is quite simple and is made of lines ended by Carriage Return and Line Feed.
-
-The passing record is 14 characters long in the format nnnnnntttttttt, where nnnnnn is an ASCII HEX string that represents the transponder number.
-
-The tttttttt part is an 8 character ASCII string representing the passage time in quarters of milliseconds from decoder startup.
-
-
-
 # Decoder commands/operations
 
 RCHourglass decoder can execute commands. A software configurator called RCHourglassManager is available for download here.
@@ -17,27 +5,75 @@ The source of RCHourglassManager can be used as a starting point to port to othe
 
 To issue manual commands, a terminal program like PUTTY or Hyperterm can be used to connect to the COM port. 
 **NOTE**: manual command does not have any feedback while typing, so you might want to type 'blind' or enable feedback in terminal options.
-When **ENTER** is hit, the command is executed.
+When **ENTER** is hit, the command is executed. 
 
-# VERSION and LICENSE
+Most of the commands respond with a line that starts with **SUCCESS** or **ERROR**
+Some commands (like transponder info) have multiple lines response closed by a **SUCCESS** line.  
+ 
+# VERSION and LICENSE commands
 
-The **VERSION** command will show the current firmware version.
+|**Command**|**Description**|**Note**|
+|-----------|---------------|--------|
+|**VERSION**|Returns the current firmware version. |Example: RC Hourglass v0.5 beta|
+|**LICENSE**|Returns the licensing terms. |Multi line response. Last line contains 'Marco Venturini'|
 
-The **LICENSE** command will show the licensing terms for RCHourglass project. Notice that any derivative work MUST respond to this command with the same licensing terms.
+**Note that any derivative work **MUST** respond to LICENSE command with the same licensing terms.**
 
-# Mode setup
+# Mode setup commands
 
-The mode setup commands will make the decoder change the emulation mode.
+The mode setup commands will make the decoder change the emulation mode of the current port until power off.
+These commands respond with an echo of the mode set (not a SUCCESS response)
 
-**CANO MODE** restores the decoder as the standard at startup. The decoder works in CANO emulation mode but decodes the RC3 and hybrid transponder numbers
 
-**CANO CLASSIC MODE** The decoder works in CANO emulation mode but doesn't decode the RC3 and hybrid transponder numbers. This is kept for compatibility
-in case 'CANO' transponder numbers have been registered in the lap timing software database, but should not be used.
+|**Command**|**Description**|
+|-----------|---------------|
+|**RCHOURGLASS MODE**| Extended Cano mode with hits, voltage, quality and temp reporting|
+|**CANO MODE**| The decoder works in CANO emulation mode **with** decode of transponder number|
+|**CANO CLASSIC MODE**| The decoder works in CANO emulation mode **without** decode of transponder number|
+|**AMBRC MODE**| Emulation for AMBRC protocol. |
+|**MONITOR MODE**|writes to serial *every* packet read by the loop, without any decoding. Useful to check circuit performance/issues.|
+|**TRANX MODE**| Emulation of TranX protocol|
+|**LOOPBACK MODE**| All traffic from the other serial is loopbacked here with character < for incoming messages and > for outgoing messages|
 
-**MONITOR MODE** this is a mode that writes to serial *every* packet read by the loop, without any decoding. Useful to check circuit performance/issues.
 
-**AMBRC MODE** this is an experimental emulation for AMBRC protocol. Just passage records with number of hits are supported. This should make the decoder work with other lap timing softwares.
+**NOTE for AMB emulation** this is an *emulation* for AMBRC protocol. Passage records with number of hits and low voltage indicator are supported. 
+ This is to use the decoder with lap timing softwares that do not support CANO protocol. Low voltage bit is rised with a voltage threshold set in the 
+ decoder configuration
+ 
+ 
+ # Startup mode setup commands
+ 
+ This command set the startup emulation mode for the two serial ports (USB and serial)
+ 
+|**Command**|**Description**|
+|-----------|---------------|
+|SET SERIAL [CANO:CANO CLASSIC:RCHOURGLASS:TRANX:AMBRC:OFF]| Set power on mode for the serial port|
+|SET USB [CANO:CANO CLASSIC:RCHOURGLASS:TRANX:AMBRC:OFF]| Set power on mode for the USB port|
+|GET SERIAL| Returns startup serial mode: SUCCESS GET SERIAL <mode> |
+|GET USB| Returns startup USB mode: SUCCESS GET SERIAL <mode> |
 
+
+# Time commands
+ 
+|**Command**|**Description**|  
+|-----------|---------------| 
+|**GET TIME**| Return the curent time of the decoder in quarters of ms|
+|**SET TIME [t]**| Sets the curent time of the decoder in quarters of ms. [t] is in hex|
+
+Example:
+ 
+**GET TIME**
+ 
+Response
+ 
+**SUCCESS GET TIME 00075A06** 
+ 
+Current time in quarter of ms  = **0x00075A06**  = **120.449 seconds**
+ 
+To set the same time:
+
+**SET TIME 75A06** 
+ 
 # Transponder management
 
 The RC4 transponders can be detected only after they've been registered in the decoder memory. RC4 Hybrid should not need registration.
@@ -78,26 +114,44 @@ This commands are made to backup on the computer registration informations.
 
 **Flashing a new firmware will EREASE the registrations done.**
 
-# Beeper and led management
+# Configuration, beeper and led management
 
-The beeper duration and frequency can be reported with the **GET BEEPER** command. 
+|**Command**|**Description**|  
+|-----------|---------------| 
+| **GET LED** | Returns SUCCESS LED [duration]|
+| **SET LED** [0-255]|Sets led  notification in ms when passage is detected. Duration 0 = no led notification.|
+| **GET BEEPER** | Returns SUCCESS BEEP [duration] [divider]|
+| **BEEP** | Emit a beep|
+| **SET BEEP** [0-255] [0 or 6-30] |Set beep  notification in ms when passage is detected. Duration 0 = no beep notification. Divider sets beeper frequency: 0 is only pulse, otherwise frequency is 20kHz/divider, where divider must be *between 6 and 30*|
+| **GET ID** |Returns SUCCESS GET ID [0-255]|
+| **SET ID** [0-255]|Sets decoder ID|
+| **GET VMIN** |Returns SUCCESS GET VMIN [0-255] where the number is voltage threshold in 1/10 of volts|
+| **SET VMIN** [0-255]|Set the voltage threshold to actiate low battery warning voltage is value divided by 10. 0 = no warning. Max Voltage = 25.5V|
 
-First parameter is beep duration in ms (*from 0 to 255*), second is the divider used to set the tone frequency.
-
-The frequency is calculated as 20kHz/divider, where divider must be *between 6 and 30*.
-
-Command **SET BEEPER _ms_ _divider_** will set the beep duration, for example for a 50 ms 2000 Hz beep, **SET BEEPER 50 10**
-
-Command **GET LED** will report led blink duration, and **SET LED _ms_** will control led duration. 
+ 
 
 **NOTE** a 50 ms blank time is always inserted in case of multiple close car passages.
 
-# PIC programming
+# PIC programming commands
 
-This is a feature to be implemented, if the optional components of the schematic are added to the decoder to allow direct PIC programming.
-Right now the only command available is **DETECT** that will detect the PIC model in the socket. A value of 3066 sould be reported for PIC 16F18313.
+This commands require the optional components of the schematic to allow direct PIC programming.
 
 **WARNING** Do NOT connect unsupported PIC models or LF PIC models. The voltage might destroy the component.
+
+
+|**Command**|**Description**| 
+|-----------|---------------| 
+|**DETECT**| Returns the model ID of pic in the programming socket|
+|**BEGIN PROGRAMMING**|Begin PIC programming|
+|**ERASE DEVICE**|Erase pic in socket. Must be in program mode|
+|**WRITEMEM [V] <ADDRESS> <DATA>**| Write PIC memory at given address. [V] option is to verify written data. Address is in HEX ASCII. The Data is expressed as sequence of max 10 words each one expressed with 4 ASCII character. PIC programming must be started before writing memory|
+|**END PROGRAMMING**|End PIC program mode|
+|**ABORT**|Ends programming or RC4 learn|
+
+ 
+DETECT response is multi line. The last line is **SUCCESS PIC MODEL NNNN**  where **NNNN* is Hex part number ID. A value of 3066 sould be reported for PIC 16F18313.
+
+
 
  
 
