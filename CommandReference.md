@@ -47,10 +47,10 @@ These commands respond with an echo of the mode set (not a SUCCESS response)
  
 |**Command**|**Description**|
 |-----------|---------------|
-|SET SERIAL [CANO:CANO CLASSIC:RCHOURGLASS:TRANX:AMBRC:OFF]| Set power on mode for the serial port|
-|SET USB [CANO:CANO CLASSIC:RCHOURGLASS:TRANX:AMBRC:OFF]| Set power on mode for the USB port|
-|GET SERIAL| Returns startup serial mode: SUCCESS GET SERIAL <mode> |
-|GET USB| Returns startup USB mode: SUCCESS GET SERIAL <mode> |
+|**SET SERIAL [CANO : CANO CLASSIC : RCHOURGLASS : TRANX : AMBRC : OFF]**| Set power on mode for the serial port|
+|**SET USB [CANO : CANO CLASSIC : RCHOURGLASS : TRANX : AMBRC : OFF]**| Set power on mode for the USB port|
+|**GET SERIAL**| Returns startup serial mode: SUCCESS GET SERIAL [mode] |
+|**GET USB**| Returns startup USB mode: SUCCESS GET SERIAL [mode] |
 
 
 # Time commands
