@@ -1,6 +1,15 @@
 # Decoder and transponder compatibility chart
 
+Transponder and decoder compatibility chart
 
+| *Decoder* | *RCHourglass*    | *Cano* | *AMBRc/Dp* | *RC4* | *RC4 Hybrid* | *MRT* |
+|-----------|:----------------:|:------:|:----------:|:-----:|:------------:|:-----:|
+|RCHourglass decoder v0.5|*|*|*|*(1)|*(2)|*|
+|Cano decoder|*|*|*|||*|
+|RC3 decoder|*|*|*|||*|
+|Mylaps RC4 < v4.5|*|*|*|*|*|*|
+|Mylaps RC4 >= v4.5||||*|*||
+ 
 
 
 # Software compatibility chart
@@ -18,7 +27,7 @@ The USB serial port number can be changed in windows setup.
 
 Also it seems that access to the lower number COM Ports requires running the software as administrator. 
 
-**This applies also to RCHouglass Manager.**
+**This applies also to RCHourglass Manager.**
 
 
 | *Software* | *Cano Mode*    | *AMBRc Mode* | *TranX Mode* | *Notes* |
