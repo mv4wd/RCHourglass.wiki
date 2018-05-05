@@ -1,17 +1,27 @@
 # Decoder and transponder compatibility chart
 
-Transponder and decoder compatibility chart
+Transponder and decoder compatibility chart.
 
-| *Decoder* | *RCHourglass*    | *Cano* | *AMBRc/Dp* | *RC4* | *RC4 Hybrid* | *MRT* |
+| *Decoder* | *RCHourglass*    | *Cano* | *AMBRc/Dp* | *RC4* | *RC4 Hybrid* | *MRT* | *ATTINY 25* |
 |-----------|:----------------:|:------:|:----------:|:-----:|:------------:|:-----:|
-|RCHourglass decoder v0.5|*|*|*|*(1)|*(2)|*|
-|Cano decoder|*|*|*|||*|
-|RC3 decoder|*|*|*|||*|
-|Mylaps RC4 < v4.5|*|*|*|*|*|*|
-|Mylaps RC4 >= v4.5||||*|*||
+|RCHourglass decoder v0.5|*|*|*|*(1)|*(2)|*|*|
+|Cano decoder|*|*|*|||*|?|
+|RC3 decoder|*(3)|*|*|||*|*|
+|MyLaps RC4 < v4.5|*(3)||*|*|*|*|?|
+|MyLaps RC4 >= v4.5||||*|*|||
  
+ *Note 1*: Pure RC4 transponders need to be learned by RCHourglass decoder to be detected.
+ Learning is done with *RCHourglass Manager* software, and internal memory stores up to 40 transponders.
+ The memory is mantained at power off of the decoder.
+ 
+ *Note 2*: Hybrid RC4 transponders can be learned by RCHourglass decoder to be detected, but work also 
+ without the learn process. Learning them should increase passsage detection sensitivity.
 
+ *Note 3*: The compatibility is tested with the 11 transponder numbers of the official RCHourglass transponder firmware.
+ With the *RCHourglass Manager* software it is possible to tweak the firmware to create new numbers.
+ Some 'tweaked' numbers work also on Mylaps decoder, but not all.
 
+ 
 # Software compatibility chart
 
 These lap timing software have been tested with RCHourglass decoder.
