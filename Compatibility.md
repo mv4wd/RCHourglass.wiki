@@ -48,5 +48,4 @@ The USB serial port number can be changed in windows setup.
 * Select the COM port in the drop down menu.
 
 **It seems that access to the lower number COM Ports requires running the software as administrator. 
-
  This applies also to *RCHourglass Manager*.**
