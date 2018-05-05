@@ -2,7 +2,7 @@
 
 Transponder and decoder compatibility chart.
 
-| *Decoder* | *RCHourglass*    | *Cano* | *AMBRc/Dp* | *RC4* | *RC4 Hybrid* | *MRT* | *ATTINY 25* |
+| *Decoder* | *RCHourglass transponder*    | *Cano transponder* | *AMBRc/Dp* | *RC4* | *RC4 Hybrid* | *MRT* | *ATTINY 25* |
 |-----------|:----------------:|:------:|:----------:|:-----:|:------------:|:-----:|:-----------:|
 |RCHourglass decoder v0.5|*|*|*|*(1)|*(2)|*|*|
 |Cano decoder|*|*|*|||*|?|
