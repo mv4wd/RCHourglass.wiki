@@ -35,8 +35,10 @@ These lap timing software have been tested with RCHourglass decoder.
 |LapsFree| |*|||
 |RCTiming 6.3| |*|||
 |Rentix| ||*||
+|Everlaps| |*||(2)|
  
  *Note 1*: Tested with version 13.3.0.23 supplied in Howard Cano ZIP 
+ *Note 2*: Make sure to lower the minimum signal threshold in decoder setup 
  
  **SETUP HINTS** Some (older) software support only COM ports from 1 to 4.
 
